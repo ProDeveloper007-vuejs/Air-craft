@@ -1,0 +1,55 @@
+<aside class="h-100 d-flex flex-column bg-dark text-white pt-3" [class.collapsed]="collapsed"
+       [ngStyle]="{ background: 'var(--fdm-navy)' }">
+
+  <div class="sidebar-section-title" *ngIf="!collapsed">MAIN</div>
+  <nav class="d-grid">
+    <a *ngFor="let it of main" (click)="setActive(it)"
+       class="sidebar-item" [class.active]="active===it.label"
+       [ngClass]="{'text-center': collapsed}"
+       [routerLink]="it.route" style="transition-duration:.2s">
+      <i class="bi" [ngClass]="it.icon"></i>
+      <span *ngIf="!collapsed">{{it.label}}</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-section-title mt-2" *ngIf="!collapsed">ANALYSIS</div>
+  <nav class="d-grid">
+    <a *ngFor="let it of analysis" (click)="setActive(it)"
+       class="sidebar-item" [class.active]="active===it.label"
+       [ngClass]="{'text-center': collapsed}"
+       [routerLink]="it.route" style="transition-duration:.2s">
+      <i class="bi position-relative" [ngClass]="it.icon" [ngStyle]="{'transform':it.icon==='bi-airplane'? 'rotate(45deg)':''}"></i>
+      <span *ngIf="!collapsed">{{ it.label }}</span>
+
+      <span *ngIf="it.badge && !collapsed"
+            class="position-absolute top-10 start-18 translate-middle badge rounded-pill bg-danger">
+        {{ it.badge }}
+      </span>
+    </a>
+  </nav>
+
+  <div class="sidebar-section-title mt-2" *ngIf="!collapsed">Support</div>
+  <nav class="d-grid">
+    <a *ngFor="let it of support" (click)="setActive(it)"
+       class="sidebar-item" [class.active]="active === it.label"
+       [ngClass]="{'text-center': collapsed}"
+       [routerLink]="it.route" style="transition-duration:.2s">
+      <i class="bi" [ngClass]="it.icon"></i>
+      <span *ngIf="!collapsed">{{ it.label }}</span>
+    </a>
+  </nav>
+
+  <div class="flex-grow-1"></div>
+  <hr>
+
+  <nav class="d-grid">
+    <a *ngFor="let data of settings"
+       class="sidebar-item" (click)="DarkTheme(data)" [class.active]="active === data.theme"
+       [ngClass]="{'text-center': collapsed}"
+       [routerLink]="data.route" style="transition-duration:.2s">
+      <i class="bi" [ngClass]="data.icon"></i>
+      <span *ngIf="!collapsed">{{ data.theme }}</span>
+    </a>
+  </nav>
+
+</aside>

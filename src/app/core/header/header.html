@@ -1,0 +1,49 @@
+<header class="fdm-header-bar d-flex align-items-center px-3 px-lg-4">
+  <div class="d-flex align-items-center gap-2">
+
+
+    <ng-container *ngIf="!collapsed; else compactBrand">
+      <i class="bi bi-airplane ms-1 me-2" style="font-size: 1.36rem; color:#6b95fb;transform: rotate(45deg); "></i>
+      <span class="fdm-header-title me-2 font-bold text-lg" >
+        FDM Dashboard
+      </span>
+      <button type="button" class="header-icon-btn" aria-label="Toggle sidebar"
+              (click)="toggleSidebar.emit()">
+        <!-- <i class="bi bi-layout-sidebar-inset"></i> -->
+      </button>
+    </ng-container>
+      
+        <button type="button" class="header-icon-btn" aria-label="Toggle sidebar"
+            (click)="toggleSidebar.emit()">
+      <i class="bi bi-list" style="font-size: 1.35rem;"></i>
+    </button>
+    <ng-template #compactBrand>
+    </ng-template>
+  </div>
+  <div style="align-items: center;" class="d-flex align-items-center gap-1 ps-4">
+      <div style="display:flex;">
+                      <i class="bi bi-airplane ms-1 me-2" style="font-size: 2rem; color:#fff;transform: rotate(45deg); border-color:#e5e7eb"></i>
+         <div style="align-items: center;margin-top:0.7rem;padding-left:0px">
+                  <h4 style="margin-top: 0 !important">
+                   Flight Data Monitoring
+                  </h4> 
+         </div>
+        </div>
+  </div>
+
+       
+    
+<div class="ms-auto d-flex align-items-center gap-2">
+      <button type="button" class="header-icon-btn header-icon-round position-relative" aria-label="Notifications">
+      <i class="bi bi-bell"></i>
+      <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+    </button>
+    <button type="button" class="header-icon-btn header-icon-round" aria-label="Settings">
+      <i class="bi bi-gear"></i>
+    </button>
+  
+  </div>
+  
+
+  
+</header>

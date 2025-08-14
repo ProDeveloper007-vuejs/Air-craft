@@ -1,1 +1,106 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --fdm-navy: rgb(9 21 73 / 1); 
+  --fdm-accent: #4D6BFE;        
+  --fdm-accent-10: #4d6bfe1a;   
+}
+
+html, body, app-root {
+  height: 100%;
+}
+body {
+  background: #f5f7fb;
+}
+
+.fdm-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w, 280px) 1fr; 
+  grid-template-rows: 64px 1fr;
+  grid-template-areas:
+    "header header"
+    "sidebar main";
+  min-height: 100vh;
+}
+.fdm-header { grid-area: header; }
+.fdm-sidebar { grid-area: sidebar; }
+.fdm-main { grid-area: main; }
+
+/* Collapsed sidebar */
+.fdm-collapsed {
+  --sidebar-w: 84px;
+}
+
+/* Small, hover-only scrollbar for sidebar */
+.fdm-sidebar {
+  overflow: hidden auto;
+}
+.fdm-sidebar::-webkit-scrollbar { width: 6px; }
+.fdm-sidebar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 6px;
+}
+.fdm-sidebar:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,.2);
+}
+
+/* Section labels in sidebar */
+.sidebar-section-title {
+  font-size: .725rem; // two sizes smaller than item text
+  letter-spacing: .04em;
+  color: #9aa4b2;
+  padding: .75rem 1rem .35rem;
+  text-transform: uppercase;
+}
+
+/* Sidebar item styles */
+.sidebar-item {
+  display: flex; 
+  align-items: center;
+  gap: .75rem;
+  padding: .625rem .75rem;
+   margin: .25rem .5rem;
+  border-radius: .10rem; color: #e6ebf5; text-decoration: none;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+.sidebar-item .bi { font-size: 1.1rem; }
+.sidebar-item:hover { background: var(--fdm-accent-10); color: #fff; }
+.sidebar-item.active { background: rgb(77 107 254 / 1); color: #fff; }
+
+.collapsed .sidebar-item { flex-direction: column; gap: .4rem; justify-content: center; }
+.collapsed .sidebar-item span { font-size: .7rem; }
+
+.fdm-header-bar {
+  height: 64px;
+  background: var(--fdm-navy);
+  color: #fff;
+}
+.fdm-header-title {
+  font-weight: 760;
+  font-size: 1rem; 
+  letter-spacing: .01em;
+}
+
+.header-icon-btn {
+  border: 0; background: transparent; color: #c8d0e3; line-height: 0;
+  border-radius: .75rem; padding: .5rem; transition: background-color .15s ease, color .15s ease;
+}
+.header-icon-btn:hover { background: var(--fdm-accent-10); color: #fff; } 
+
+.header-icon-round { border-radius: 9999px; }
+.header-icon-round:hover { background: var(--fdm-accent); color: #fff; }
+
+.fdm-card {
+  background: #fff; border: 1px solid #eef2f7; border-radius: 1rem; box-shadow: 0 4px 16px rgba(0,0,0,.04);
+}
+.fdm-input {
+  border: 1px solid #e3e8ef; padding: .75rem 1rem; border-radius: .75rem;
+}
+.fdm-input:focus { outline: 0; border-color: var(--fdm-accent); box-shadow: 0 0 0 .2rem rgba(77,107,254,.15); }
+
+.stat-card .icon { font-size: 1.35rem; }
+.stat-card .value { font-size: 2rem; font-weight: 800; }
+.stat-card .delta-up { color: #22c55e; }
+.stat-card .delta-down { color: #ef4444; }
+
+@media (max-width: 992px) {
+  .fdm-header-title { font-size: 1.35rem; }
+}

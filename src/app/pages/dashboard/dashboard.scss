@@ -1,0 +1,53 @@
+$card-radius: 14px;
+$shadow: 0 2px 10px rgba(10, 28, 86, .08);
+
+// .center-wrap {
+//   max-width: 1180px;  /* center container */
+//   margin: 0 auto;
+// }
+
+/* soft card like screenshot */
+.card.soft, .card.stat {
+  border: 0; border-radius: $card-radius; box-shadow: $shadow; background: #fff;
+}
+
+.card.stat .iwrap {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: #eef2ff; color: #4957d1;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+.card.stat .value {
+  font-size: 1.75rem; font-weight: 700;
+}
+
+/* chart box height */
+.chart-wrap { position: relative; height: 280px; }
+
+/* input groups mimic clean inset look */
+.input-group-text { border-radius: 10px 0 0 10px; }
+.form-control, .form-select { border-radius: 10px; }
+.card-body { padding: 16px 18px; }
+
+@media (max-width: 992px) {
+  .center-wrap { padding: 0 4px; }
+  .chart-wrap { height: 240px; }
+}
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.table thead th {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  white-space: nowrap;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}

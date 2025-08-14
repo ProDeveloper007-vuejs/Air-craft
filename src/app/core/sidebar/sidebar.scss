@@ -1,0 +1,57 @@
+$sidebar: #0b1738;
+$link: #8fa1d9;
+$active: #ffffff;
+$width: 74px;        // collapsed width (matches screenshot feel)
+$expanded: 260px;    // use if you later add expanded state
+
+.fdm-sidebar {
+  position: sticky; top: 64px;  // below header
+  height: calc(100vh - 64px);
+  background: $sidebar;
+  width: $width;
+  display: flex; flex-direction: column;
+  padding: 10px 8px;
+  z-index: 100;
+
+  .nav-link {
+    color: $link;
+    border-radius: 12px;
+     padding: 10px 8px;
+    display: flex;
+     flex-direction: column;
+      align-items: center;
+       gap: 6px;
+    text-align: center;
+     font-size: .75rem;
+    &:hover { background: rgba(255,255,255,.06); color: $active; }
+    &.active { background: rgba(255,255,255,.1); color: $active; }
+    .icon { font-size: 1.1rem; }
+  }
+
+  .theme-switch .box {
+    border: 1px solid rgba(255,255,255,.2);
+    height: 38px; 
+    border-radius: 10px;
+    margin: 10px 4px 6px;
+    img { width: 20px; height: 20px; }
+  }
+}
+
+@media (max-width: 992px) {
+  .fdm-sidebar {
+    position: fixed; top: 64px; left: 0; width: $expanded; transform: translateX(-100%);
+    transition: transform .25s ease;
+  }
+  :host-context(app-root) app-sidebar.open .fdm-sidebar { transform: translateX(0); }
+}
+
+.sidebar {
+  background: var(--fdm-navy);
+  width: 280px;
+  transition: width 0.3s;
+
+  @media (max-width: 768px) {
+    width: 84px;
+  }
+}
+

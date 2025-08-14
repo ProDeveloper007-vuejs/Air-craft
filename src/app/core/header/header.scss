@@ -1,0 +1,21 @@
+$header-bg: #0a1c56;
+$height: 64px;
+
+.fdm-header {
+  height: $height;
+  background: $header-bg;
+  color: #fff;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 18px;
+
+  .brand-text { font-size: 1.125rem; letter-spacing: .2px; }
+
+  .avatar { width: 28px; height: 28px; background: rgba(255,255,255,.2); }
+  .notif-dot {
+    position: absolute; top: 0; right: -2px; width: 8px; height: 8px;
+    background: #2ecc71; border-radius: 50%;
+  }
+}
+
+
+

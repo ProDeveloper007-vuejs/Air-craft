@@ -1,0 +1,197 @@
+<div class="center-wrap">
+  <!-- Breadcrumb / Home (muted/blurred look) -->
+  <div class="mb-2 text-secondary small">Home</div>
+
+  <!-- Search -->
+  <div class="card soft mb-3">
+    <div class="card-body p-2">
+      <div class="input-group">
+        <span class="input-group-text bg-white border-0"><i class="bi bi-search"></i></span>
+        <input class="form-control border-0" placeholder="Search flights, events, or aircraft...">
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="card soft mb-3">
+    <div class="card-body">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <i class="bi bi-funnel"></i>
+        <div class="fw-semibold">Filters</div>
+      </div>
+
+      <div class="row g-2">
+        <div class="col-12 col-md-3">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-calendar4"></i></span>
+            <input type="date" class="form-control">
+          </div>
+        </div>
+
+        <div class="col-12 col-md-3">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-calendar4"></i></span>
+            <input type="date" class="form-control">
+          </div>
+        </div>
+
+        <div class="col-12 col-md-3">
+          <select class="form-select">
+            <option>Aircraft Type</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-2">
+          <input class="form-control" placeholder="Flight Number">
+        </div>
+
+        <div class="col-12 col-md-1">
+          <select class="form-select">
+            <option>Severity</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="row g-3 mb-3">
+    <div class="col-12 col-lg-3">
+      <div class="card stat">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <div class="iwrap"><i style="transform: rotate(45deg);" class="bi bi-airplane"></i></div>
+            <small class="text-secondary">Total Flights</small>
+            <small class="ms-auto text-success">↑ 5.2%</small>
+          </div>
+          <div class="value">156</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-3">
+      <div class="card stat">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <div class="iwrap"><i class="bi bi-exclamation-triangle"></i></div>
+            <small class="text-secondary">Class 3 Events</small>
+            <small class="ms-auto text-danger">↓ 2.1%</small>
+          </div>
+          <div class="value">11</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-3">
+      <div class="card stat">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <div class="iwrap"><i class="bi bi-check2-circle"></i></div>
+            <small class="text-secondary">Within Limits</small>
+            <small class="ms-auto text-success">↑ 1.5%</small>
+          </div>
+          <div class="value">94.2%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-3">
+      <div class="card stat">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <div class="iwrap"><i class="bi bi-graph-up-arrow"></i></div>
+            <small class="text-secondary">Most Common Event</small>
+          </div>
+          <div class="h5 mb-0 fw-semibold">Bank Angle Exceedance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="row g-3">
+  <!-- Bar Chart -->
+    <div class="col-lg-6 col-md-12">
+      <div class="card shadow-sm p-3 h-100">
+        <h5 class="fw-bold mb-3">Top 10 Events (Last 30 Days)</h5>
+        <canvas
+          baseChart
+          [data]="barChartData"
+          [options]="barChartOptions"
+          chartType="bar">
+        </canvas>
+      </div>
+    </div>
+
+     <div class="col-lg-6 col-md-12">
+      <div class="card shadow-sm p-3 h-100">
+        <h5 class="fw-bold mb-3">Exceedance Trend Over Time</h5>
+       <ngx-charts-line-chart
+  [results]="lineData"
+  [scheme]="'ocean'"
+  [xAxis]="true"
+  [yAxis]="true"
+  [legend]="false"
+  [autoScale]="true"
+  [showGridLines]="false"
+  [animations]="true"
+  [roundDomains]="true"
+  [timeline]="false"
+  [showXAxisLabel]="false"
+  [showYAxisLabel]="false"
+  [view]="[400,200]"      
+  [gradient]="false"     
+  [tooltipDisabled]="false">
+</ngx-charts-line-chart>
+      </div>
+    </div>
+
+
+     <div class="col-lg-6 col-md-12">
+      <div class="card shadow-sm p-3 h-100">
+        <h5 class="fw-bold mb-3">Exceedance Severity Distribution</h5>
+
+     <div style="width: 230px; margin: auto; text-align: center;">
+  <canvas baseChart
+          [data]="pieChartData"
+          [type]="pieChartType"
+          [options]="pieChartOptions">
+  </canvas>
+</div>
+</div>
+    </div>
+     <div class="col-lg-6 col-md-12">
+ <div class="card">
+  <div class="card-body">
+    <h5 class="fw-bold mb-3">Latest Flights Needing Review</h5>
+    <div class="table-responsive custom-scroll">
+      <table class="table table-hover align-middle mb-0" style="min-width: 700px;">
+        <thead class="table-light">
+          <tr>
+            <th>TO</th>
+            <th>TKO</th>
+            <th>CR</th>
+            <th>APP</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let flight of latestFlights">
+            <td>{{ flight.to }}</td>
+            <td>{{ flight.tko }}</td>
+            <td>{{ flight.cr }}</td>
+            <td>{{ flight.app }}</td>
+            <td>
+              <a href="#" class="text-primary">
+                <i class="bi bi-eye"></i>
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div>
